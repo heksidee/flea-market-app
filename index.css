@@ -1,0 +1,389 @@
+#navbarContainer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background-color: rgb(255, 0, 0);
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 10px;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+.card{
+    border: 1px solid rgb(80, 80, 80);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    width: 200px;
+    height: 380px;
+    display: inline-block;
+    justify-content: center;
+    cursor: pointer;
+}
+.cartCard{
+    border: 1px solid rgb(80, 80, 80);
+    border-radius: 10px;
+    text-align: center;
+    max-width: 40%;
+    display: inline-block;
+    justify-content: center;
+}
+#kauppaContainer{
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+#tunnus{
+    text-align: left;
+}
+#tuoteKuva{
+    max-width: 200px;
+    max-height: 120px;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+#rightElements {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#menuItems {
+    max-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    align-items: flex-end;
+    top: calc(100% - 10px);
+    right: 0;
+    width: 250px;
+    background-color: rgb(255, 0, 0);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding: 0 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+}
+
+#menuItems.open {
+    max-height: 500px;
+    padding: 10px;
+}
+
+#menuItems div, #menuItems button {
+    margin: 3px;
+}
+
+#menuToggler {
+    display: block;
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+nav button {
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+#formPanel {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel {
+    position: fixed;
+    top: 0;
+    right: -295px;
+    width: 250px;
+    height: 100%;
+    background-color: rgb(255, 47, 47);
+    border-radius: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    box-sizing: border-box;
+    transition: right 0.5s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.panel.open {
+    right: 0;
+}
+
+#closeBtn, #closeBtnPublish, #closeBtnShopping {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.published-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+}
+
+#confirmDeleteModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 400px;
+    background-color: rgb(255, 47, 47);
+    padding: 20px;
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.yesDelete {
+    background-color: yellow;
+    color: #000000;
+    margin-right: 6px;
+}
+
+.noDelete {
+    margin-left: 6px;
+}
+
+#modalOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.productModal-content {
+    position: relative;
+    background-color: rgb(255, 47, 47);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+#confirmationModal {
+    position: fixed;
+    display: none;
+    width: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgb(255, 47, 47);
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 8px;
+}
+
+.deleteItemBtn {
+    background-color: black;
+    color: red;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#username, #password {
+    margin: 10px 0;
+}
+
+#registerModal {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    margin: 10px;
+}
+
+#registerModal div {
+    display: flex;
+    flex-direction: column;
+}
+
+#registerBtn {
+    margin-top: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content, .checkOutModalContent {
+    position: relative;
+    background-color: rgb(255, 47, 47);
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#newUsername, #newPassword {
+    border: 1px solid #000000;
+    margin: 10px 0;
+}
+
+button {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#detailsModal {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+#detailsModal div {
+    display: flex;
+    flex-direction: column;
+}
+
+#publishBtn {
+    margin-top: 10px;
+}
+
+.productModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.productClose {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#productName, #productDetail, #productDescription, #productPrice, #productPicture {
+    margin: 7px 0;
+}
+
+#productDescription {
+    height: 80px;
+    resize: vertical;
+}
+
+#previewPictures {
+    width: 100%;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center;
+    gap: 5px !important;
+    overflow: hidden;
+    height: auto;
+}
+
+#previewPictures img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 0;
+    padding: 0;
+}
+#cartBtn{
+    width: 250px;
+    height: 50px;
+    border-radius: 20px;
+}
+#cartBtn:hover{
+    background-color: rgba(0, 89, 255, 0.568);
+}
+.centered {
+    position: absolute;
+    top: 25%;
+    right: 20px;
+    color: white;
+}
+#ostosKoriImg{
+    width:50px;
+    cursor: pointer;
+    color: rgb(255, 47, 47);
+    border-radius: 5px;
+}
+#ostosKoriImg:hover{
+    background-color: rgba(255, 47, 47, 0.938);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#ostoskoriTuoteImg{
+    max-width: 60%;
+    border-radius: 5px;
+    justify-content: center;
+    align-items: center;
+}
+#poistaImg{
+    max-width: 25%;
+}
